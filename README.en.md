@@ -74,6 +74,7 @@ Click a skill name to open its usage page. Click `SKILL.md` to open the skill so
 
 - [prompt-builder](docs/en/skills/prompt-builder.md): Designs system and agent prompts, CLAUDE.md, and SKILL.md through an interview that follows the Claude and GPT per-model guides, or revises and reviews an existing draft. `/gongbang:prompt-builder [draft path or description of the prompt to build]` · [SKILL.md](skills/productivity/prompt-builder/SKILL.md)
 - [set-guidelines](docs/en/skills/set-guidelines.md): Picks guides and tools from awesome-guidelines that fit the repo's languages and frameworks, then writes the ones you choose: `.claude/rules/` rule files, CLAUDE.md/AGENTS.md, and linter/formatter config. `/gongbang:set-guidelines` · [SKILL.md](skills/engineering/set-guidelines/SKILL.md)
+- [no-comments](docs/en/skills/no-comments.md): A fresh-context reviewer deletes unneeded comments and lint suppressions from the diff or the files you name; the skill then audits that result and fixes the workaround code the comments were excusing at its root cause. For remaining constraint comments, it offers ways to enforce them with types, tests, or lint. `/gongbang:no-comments [file paths or diff]` · [SKILL.md](skills/engineering/no-comments/SKILL.md)
 
 ### Model-invoked
 

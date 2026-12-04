@@ -58,6 +58,8 @@ dev-gongbang의 스킬을 복사해 팀 규칙, 쓰는 모델, 문서 양식에 
 | | `reference/interview.md` | 인터뷰 항목과 빠른 모드 기본값 |
 | [set-guidelines](skills/set-guidelines.md) | `reference/guides-index.md` | 추천할 가이드와 도구 목록 |
 | | `templates/rule.md`, `templates/agent-instructions.md` | 규칙 파일과 CLAUDE.md/AGENTS.md 양식 |
+| [no-comments](skills/no-comments.md) | `references/comment-reviewer.md` | 리뷰어가 남기는 주석 목록, 지울 대상, 보고 형식 |
+| | `SKILL.md` | 범위와 베이스 브랜치 기본값, 검수 기준, 수정·제약 처리 순서 |
 | [building-skills](skills/building-skills.md) | `references/authoring-rules.md` | 스킬 작성 규칙과 사람 검토 체크리스트 |
 | | `scripts/check_skill.py` | 기계로 확인하는 규칙 |
 | [write-docs](skills/write-docs.md) | `reference/tech-writing.md` | 기술 문서 유형, 권장 구조, 문장 원칙. 기본은 토스 테크니컬 라이팅 가이드 |
