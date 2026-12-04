@@ -89,4 +89,4 @@ claude.ai·Cowork의 `propose_skills` 저장 카드는 `name`, `description`과 
 
 ---
 
-← 이전: [set-guidelines](set-guidelines.md) · [문서 목록](../README.md) · 다음: [write-docs](write-docs.md) →
+← 이전: [no-comments](no-comments.md) · [문서 목록](../README.md) · 다음: [write-docs](write-docs.md) →

@@ -71,4 +71,4 @@ To add an in-house guide to the recommendation candidates, add its link to the s
 
 ---
 
-← Previous: [prompt-builder](prompt-builder.md) · [All docs](../README.md) · Next: [building-skills](building-skills.md) →
+← Previous: [prompt-builder](prompt-builder.md) · [All docs](../README.md) · Next: [no-comments](no-comments.md) →

@@ -58,6 +58,8 @@ Paths are relative to the skill folder. Skills are in the same order as in the [
 | | `reference/interview.md` | Interview items and quick mode defaults |
 | [set-guidelines](skills/set-guidelines.md) | `reference/guides-index.md` | List of guides and tools to recommend |
 | | `templates/rule.md`, `templates/agent-instructions.md` | Rule file and CLAUDE.md/AGENTS.md templates |
+| [no-comments](skills/no-comments.md) | `references/comment-reviewer.md` | The reviewer's list of comments to keep, what to delete, and report format |
+| | `SKILL.md` | Scope and default base branch, audit criteria, order of fixes and constraint handling |
 | [building-skills](skills/building-skills.md) | `references/authoring-rules.md` | Skill authoring rules and the human review checklist |
 | | `scripts/check_skill.py` | Rules checked by machine |
 | [write-docs](skills/write-docs.md) | `reference/tech-writing.md` | Technical document types, recommended structure, sentence principles. The default is the Toss technical writing guide |

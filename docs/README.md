@@ -14,6 +14,7 @@ dev-gongbang의 사용 문서 목록입니다. 쓸 스킬의 사용법, mod 설�
 
 - [prompt-builder](skills/prompt-builder.md): Claude·GPT 모델별 가이드에 맞춰 시스템·에이전트 프롬프트, CLAUDE.md, SKILL.md를 인터뷰로 설계하거나, 기존 초안을 고치고 리뷰합니다.
 - [set-guidelines](skills/set-guidelines.md): awesome-guidelines에서 레포의 언어·프레임워크에 맞는 가이드를 골라, `.claude/rules/` 규칙 파일, CLAUDE.md/AGENTS.md, 린터·포매터 설정 중 고른 것을 작성합니다.
+- [no-comments](skills/no-comments.md): 새 컨텍스트의 리뷰어로 diff나 고른 파일의 불필요한 주석을 지우고, 주석이 감싸던 우회 코드를 고칩니다.
 
 ### Model-invoked
 
