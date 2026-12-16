@@ -24,13 +24,13 @@ Delete unneeded comments from a diff or chosen files, and fix the workaround cod
 
 ## Prerequisites
 
-- The repo must be a git repository. Without a given scope, the skill uses the diff against the base branch, and it checks the history of thinly justified comments with git log/blame.
+- The repo must be a git repository. Without a given scope, the skill uses every change against the base branch (commits, uncommitted changes, and new files), and it checks the history of thinly justified comments with git log/blame.
 - The base branch is the branch `origin/HEAD` points to, otherwise `main`, otherwise `master`.
 
 ## How it works
 
-1. **Run the reviewer**: It passes the full text of `references/comment-reviewer.md` and the scope to a fresh-context subagent. The reviewer deletes comments only, never edits application code, marks the symbols of workaround code with `KILL`, and reports. Where a subagent cannot be started, the same session does this in turn.
-2. **Audit**: It reviews the reviewer's report and diff. It rejects code edits, edits outside the scope, deletions of comments that should stay, and false flags. On rejection it reverts the changes and reruns once with the reason; a second rejection ends the run as failed. It also looks for lint and TypeScript suppressions the reviewer missed.
+1. **Run the reviewer**: It first records the current working tree (uncommitted changes and new files included) as a git tree, so there is a point to revert to. It then passes the full text of `references/comment-reviewer.md` and the scope to a fresh-context subagent. The reviewer deletes comments only, never edits application code, and reports the symbols of workaround code as `KILL`. `KILL` goes in the report only, never into the code. Where a subagent cannot be started, the same session does this in turn.
+2. **Audit**: It reviews the reviewer's report and diff. It rejects code edits, edits outside the scope, deletions of comments that should stay, and false flags. On rejection it restores only the files the reviewer changed from the tree recorded in step 1 and reruns once with the reason; a second rejection ends the run as failed. It also looks for lint and TypeScript suppressions the reviewer missed.
 3. **Simple fixes**: It directly fixes what is quick, such as deleting a dead path, dropping a parameter, or using the real API. If something needs a new shape, it makes one design sketch.
 4. **Root-cause fix**: It makes the smallest root-cause fix within the scope and removes the flagged workaround code. It does not bolt on guards against symptoms. If the root cause is outside the scope, it reports it as remaining work.
 5. **Constraint comments**: For comments stating a constraint, such as `do not remove`, it offers the cheapest enforcement among types, runtime checks, tests, and CI lint, and asks you. If you approve, it adds the enforcement and deletes the comment. If not, it deletes the comment and reports the constraint as unenforced. In unattended runs it adds enforcement only if approved in advance when invoked.
