@@ -119,13 +119,13 @@ python3 scripts/cross_review.py record --mode other|same|self [--model <모델>]
 python3 scripts/cross_review.py gate [--brief <brief>] [--exclude <경로>] <티켓·brief 경로 | -> ...
 ```
 
-교차 리뷰를 부를 때 [references/cross-review.md](references/cross-review.md)를 읽고 그 절차를 따른다. 넘기는 것, 권한, 돌려받는 것, 결과 검증, 모델과 수단(다른 회사 모델이 없을 때의 대체 순서), 기록이 거기에 있다. 리뷰어를 부르기 직전과 결과를 받은 직후의 지문을 비교하고, 검증과 고침을 마친 뒤 `record`로 만든 `- 교차 리뷰:` 줄을 6단계 완료 기록에 넣는다.
+교차 리뷰를 부를 때 [references/cross-review.md](references/cross-review.md)를 읽고 그 절차를 따른다. 넘기는 것, 권한, 돌려받는 것, 결과 검증, 모델과 수단, 기록이 거기에 있다. 리뷰어를 부르기 직전과 결과를 받은 직후의 지문을 비교하고, 검증과 고침을 마친 뒤 `record`로 만든 `- 교차 리뷰:` 줄을 6단계 완료 기록에 넣는다.
 
 교차 리뷰(대체 포함)의 결과를 받아 모두 검증하기 전에는 6단계로 넘어가지 않는다. 6단계의 `gate`는 `- 교차 리뷰:` 줄이 없거나 그 줄의 지문이 지금 코드와 다르면 완료를 거부한다.
 
 ### 6. 완료 기록
 
-이 단계에 들어오면 [references/completion-record.md](references/completion-record.md)를 읽고 그 순서대로 한다. 보호 경로 검사, 산출물, 완료 기록 양식, docs 티켓과 GitHub 티켓에 기록을 남기는 순서, 마지막 티켓일 때 할 일, 보고에 담을 것이 거기에 있다. 순서는 부른 쪽이 넘긴 보호 경로 검사의 `verify`를 돌리고, 기록을 붙이고, `gate`를 그 기록으로 돌리고, 통과한 뒤에만 티켓 상태를 `done`으로, brief `## 티켓` 체크박스를 `- [x]`로 바꾸는 것이다. `gate`가 거부하면 상태와 체크박스를 바꾸지 않는다.
+이 단계에 들어오면 [references/completion-record.md](references/completion-record.md)를 읽고 그 순서대로 한다. 완료 기록 양식, 티켓 종류별 기록 순서, 마지막 티켓일 때 할 일, 보고에 담을 것이 거기에 있다. 순서는 부른 쪽이 넘긴 보호 경로 검사의 `verify`를 돌리고, 기록을 붙이고, `gate`를 그 기록으로 돌리고, 통과한 뒤에만 티켓 상태를 `done`으로, brief `## 티켓` 체크박스를 `- [x]`로 바꾸는 것이다. `gate`가 거부하면 상태와 체크박스를 바꾸지 않는다. "여러 티켓 실행"에서는 티켓마다 `gate`를 돌리지 않고, 통합 리뷰 뒤에 한 번 돌린다.
 
 ## 여러 티켓 실행
 
