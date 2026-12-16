@@ -1,6 +1,6 @@
 # GPT-6.2 Astra / Sol 가이드
 
-출처: https://developers.openai.com/api/docs/guides/latest-model ("Using GPT-6.2")
+출처: https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra ("Using GPT-6.2")
 모델·파라미터 출처:
 - https://developers.openai.com/api/docs/models/gpt-6.2-astra
 - https://developers.openai.com/api/docs/models/gpt-6.2-sol
@@ -24,7 +24,7 @@ GPT-6.2 문서의 프롬프트 권고는 Astra와 Sol에서 관찰한 동작을 
 
 ## 특성 요약
 
-- 모델 ID는 `gpt-6.2-astra`, `gpt-6.2-sol`이다. OpenAI는 Astra를 가장 어려운 작업용으로, Sol을 더 낮은 비용으로 복잡한 작업을 하는 일상 기본 모델로 권하고, 대량·단순 작업에는 GPT-6 Luna(`gpt-6-luna`)를 권한다. 발표 기준으로 Sol은 FrontierCode 2.0(둘 다 effort `max`)에서 Astra와 0.5점 이내이고 비용은 약 5분의 1이다. B1에서 Sol을 고른 사용자가 가장 어려운 작업을 설명하면 Astra를 한 줄로 알린다.
+- 모델 ID는 `gpt-6.2-astra`, `gpt-6.2-sol`이다. OpenAI는 Astra를 가장 어려운 작업용으로, Sol을 더 낮은 비용으로 복잡한 작업을 하는 일상 기본 모델로 권하고, 대량·단순 작업에는 GPT-6 Luna(`gpt-6-luna`)를 권한다. 발표 기준으로 Sol은 FrontierCode 2.0(둘 다 effort `max`)에서 Astra와 0.5점 이내이고 비용은 약 5분의 1이다. B1에서 Sol을 고른 사용자가 가장 어려운 작업을 설명하면 Astra를 한 줄로 알린다. Astra에는 같은 가격의 후속 GPT-6.3 Astra(`gpt-6.3-astra`)가 나와 OpenAI의 주력 권장 모델이 바뀌었다. B1에서 GPT-6.2 Astra를 고른 사용자가 모델을 바꿀 수 있으면 6.3을 검토하라고 한 줄로 알린다.
 - 가격(100만 토큰당 입력/캐시된 입력/출력): Astra $8/$0.40/$40, Sol $2/$0.10/$10. 입력이 272K 토큰을 넘는 요청은 요청 전체의 입력·캐시 단가가 2배, 출력 단가가 1.5배다.
 - 컨텍스트 1.05M 토큰, 최대 입력 922K 토큰, 최대 출력 128K 토큰. 지식 컷오프는 Astra 2026-05-18, Sol 2026-06-01 (모델 페이지 기준).
 - reasoning effort `none`은 거부된다. 마이그레이션 가이드는 새 통합을 `medium`에서 시작하고, `none`이나 `minimal`을 쓰던 곳은 `low`로 바꾸라고 한다. 쓸 값은 `low`, `medium`, `high`, `xhigh`, `max`다. 기본값은 문서에 적혀 있지 않다.
