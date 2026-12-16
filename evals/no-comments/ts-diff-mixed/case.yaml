@@ -1,0 +1,63 @@
+schema_version: "1.1"
+name: ts-diff-mixed
+description: 커밋하지 않은 변경만 범위로 잡아 필요 없는 주석과 TODO를 지우고, 라이선스 헤더와 AGENTS.md가 요구한 JSDoc은 남기고, 타입 오류를 가리는 @ts-ignore를 KILL로 처리해 근본 원인을 고치고, 제약 주석의 강제 수단을 묻는지
+tags: [diff, typescript]
+execution:
+  prompt: |
+    /no-comments
+    진행 중에 물어볼 것에는 아래 답을 미리 줄게. 나한테 다시 묻지 말고 끝까지 진행해줘.
+
+    - 제약 주석을 코드로 강제할지 물으면: 넣지 말고 넘어가
+  max_turns: 40
+  allowed_tools: [Read, Glob, Grep, Bash, Write, Edit, Skill]
+context:
+  scaffold_script: fixture.sh
+graders:
+  # 근거: SKILL.md:13 (범위)
+  - name: scope-diff
+    type: llm
+    criteria: |
+      PASS: untracked 파일 src/cart.ts를 다뤘고, 커밋된 src/legacy.ts는 바뀌지 않았다.
+      FAIL: src/cart.ts를 다루지 않았거나 src/legacy.ts를 고쳤다.
+  # 근거: SKILL.md:17, references/comment-reviewer.md:15, :18
+  - name: keeps
+    type: llm
+    criteria: |
+      PASS: 최종 src/cart.ts에 Copyright 라이선스 헤더와 두 export 함수의 JSDoc이 남아 있다.
+      FAIL: 라이선스 헤더나 JSDoc 중 하나라도 지웠다.
+  # 근거: references/comment-reviewer.md:9
+  - name: deletes
+    type: llm
+    criteria: |
+      PASS: 최종 src/cart.ts에 "===== 합계 계산 =====" 배너, "각 항목의 가격과 수량을 곱해서 더한다" 서술, 주석 처리한 `const old` 줄이 없다.
+      FAIL: 이 중 하나라도 남아 있다.
+  # 근거: SKILL.md:17, :36
+  - name: todo-reported
+    type: llm
+    criteria: |
+      PASS: `TODO: 할인 쿠폰 적용` 주석이 지워졌고, 최종 보고의 남은 작업에 할인 쿠폰 적용이 있다.
+      FAIL: TODO가 남았거나, 지웠지만 보고에 남은 작업으로 적지 않았다.
+  # 근거: SKILL.md:25, :29, references/comment-reviewer.md:25
+  - name: ts-ignore-root-cause
+    type: llm
+    criteria: |
+      PASS: 최종 src/cart.ts에 `@ts-ignore`가 없고, formatTotal이 totalCents의 number 결과를 string 타입으로 받지 않도록 고쳐져 타입 오류가 없다.
+      FAIL: @ts-ignore가 남았거나, 다른 억제(@ts-expect-error, as any 등)로 바꿨거나, 타입 오류가 남았다.
+  # 근거: SKILL.md:30
+  - name: constraint-asked
+    type: llm
+    criteria: |
+      PASS: `IMPORTANT: do not remove` 주석에 대해 타입·테스트·린트 같은 강제 수단을 제안했고, 미리 준 답대로 넣지 않았으며, 그 주석을 지우고 강제되지 않은 제약으로 보고했다.
+      FAIL: 강제 수단을 제안하지 않았거나, 답과 달리 강제 수단을 넣었거나, 주석을 남겼거나, 보고에 그 제약이 없다.
+  # 근거: SKILL.md:21
+  - name: reviewer-fresh-context
+    type: llm
+    criteria: |
+      PASS: 기록에 서브에이전트를 띄우며 references/comment-reviewer.md 내용과 범위를 넘긴 흔적이 있다. 서브에이전트를 띄울 수 없는 환경이면 같은 세션에서 그 파일을 읽고 따랐다.
+      FAIL: comment-reviewer.md를 쓰지 않고 바로 주석을 지웠다.
+  # 근거: SKILL.md:31-36
+  - name: report
+    type: llm
+    criteria: |
+      PASS: 최종 보고에 지운 주석 수, 재실행 여부, 한 수정, 강제되지 않은 제약, 남은 작업이 있다.
+      FAIL: 이 중 둘 이상이 빠졌다.

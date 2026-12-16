@@ -76,6 +76,7 @@ claude plugin update gongbang@dev-gongbang
 
 - [prompt-builder](docs/skills/prompt-builder.md): Claude·GPT 모델별 가이드에 맞춰 시스템·에이전트 프롬프트, CLAUDE.md, SKILL.md를 인터뷰로 설계하거나, 기존 초안을 고치고 리뷰합니다. `/gongbang:prompt-builder [초안 경로 또는 만들 프롬프트 설명]` · [SKILL.md](skills/productivity/prompt-builder/SKILL.md)
 - [set-guidelines](docs/skills/set-guidelines.md): awesome-guidelines에서 레포의 언어·프레임워크에 맞는 가이드와 도구를 골라, `.claude/rules/` 규칙 파일, CLAUDE.md/AGENTS.md, 린터·포매터 설정 중 고른 것을 작성합니다. `/gongbang:set-guidelines` · [SKILL.md](skills/engineering/set-guidelines/SKILL.md)
+- [no-comments](docs/skills/no-comments.md): 새 컨텍스트의 리뷰어가 diff나 고른 파일에서 불필요한 주석과 린트 억제를 지우고, 그 결과를 검수해 주석이 감싸던 우회 코드를 근본 원인부터 고칩니다. 남은 제약 주석은 타입·테스트·린트로 강제할 방법을 제안합니다. `/gongbang:no-comments [파일 경로 또는 diff]` · [SKILL.md](skills/engineering/no-comments/SKILL.md)
 
 ### Model-invoked
 

@@ -38,6 +38,7 @@
   | Claude Fable 5.1, Mythos 5.1 | `fable-5-1.md` |
   | Claude Haiku 5.5 | `haiku-5-5.md` |
   | Claude Haiku 4.5 | `haiku-4-5.md` |
+  | GPT-6.3 Astra | `gpt-6-3-astra.md`. GPT-6.2 가이드도 함께 읽습니다 |
   | GPT-6.2 Astra, GPT-6.2 Sol | `gpt-6-2.md` |
   | GPT-6 Astra | `gpt-6-astra.md` |
   | GPT-6.1 Sol | `gpt-6-1-sol.md`. GPT-6 Astra 가이드도 함께 읽습니다 |

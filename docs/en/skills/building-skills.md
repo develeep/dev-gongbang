@@ -89,4 +89,4 @@ To copy and modify the skill, see the [customization guide](../customization.md)
 
 ---
 
-← Previous: [set-guidelines](set-guidelines.md) · [All docs](../README.md) · Next: [write-docs](write-docs.md) →
+← Previous: [no-comments](no-comments.md) · [All docs](../README.md) · Next: [write-docs](write-docs.md) →

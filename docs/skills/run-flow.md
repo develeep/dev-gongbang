@@ -125,6 +125,7 @@
 | 상태 파일 형식 | `assets/state-file.md` |
 | ADR 기준과 형식 | `references/adr.md` |
 | 3단계에서 brief 초안과 냉독 결과를 다루는 절차 | `references/brief-stage.md` |
+| 5단계에서 run-ticket을 부르기 전 준비, 넘기는 것, 멈췄을 때와 보호 목록 위반 처리 | `references/implement-stage.md` |
 | 6단계에서 모아 보여 줄 것과 선택지 | `references/merge-stage.md` |
 | 요구사항이 바뀌었을 때의 처리 | `references/requirement-change.md` |
 | 티켓 실행 방법 | run-ticket의 SKILL.md, 또는 레포 규칙에 티켓 실행 스킬 지정. 그 스킬의 SKILL.md에서 구현을 맡기지 않고 교차 리뷰를 건너뛰지 않는다고 확인될 때만 쓰고, 아니면 run-ticket을 씁니다 |

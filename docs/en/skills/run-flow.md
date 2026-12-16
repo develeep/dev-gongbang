@@ -125,6 +125,7 @@ If you say the requirements changed mid-flow, it does not start a new flow; it g
 | State file format | `assets/state-file.md` |
 | ADR criteria and format | `references/adr.md` |
 | How stage 3 handles the brief draft and the cold-read result | `references/brief-stage.md` |
+| Stage 5: preparation before calling run-ticket, what is handed over, what to do when it stops or the protected list is violated | `references/implement-stage.md` |
 | What to collect and offer at stage 6 | `references/merge-stage.md` |
 | What to do when the requirements change | `references/requirement-change.md` |
 | How tickets run | run-ticket's SKILL.md, or name a ticket execution skill in the repo rules. It is used only if its SKILL.md shows that it does not hand off implementation and does not skip the cross review; otherwise run-ticket is used |

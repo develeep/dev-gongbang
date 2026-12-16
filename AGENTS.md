@@ -82,7 +82,7 @@ gh release create gongbang--v<버전> --generate-notes
 
 ## Eval
 
-스킬마다 `evals/<스킬 이름>/`에 동작 케이스를, `evals-trigger/<스킬 이름>/`에 트리거 케이스를 둔다. 실행 명령은 `README.md`에 있다. eval은 저장소의 스킬을 바로 읽으므로 실행 중에는 `skills/`를 수정하지 않는다.
+스킬마다 `evals/<스킬 이름>/`에 동작 케이스를 둔다. Model-invoked 스킬은 `evals-trigger/<스킬 이름>/`에 트리거 케이스도 둔다. User-invoked 스킬은 모델이 스스로 고르지 않으므로 트리거 케이스를 두지 않는다. 실행 명령은 `README.md`에 있다. eval은 저장소의 스킬을 바로 읽으므로 실행 중에는 `skills/`를 수정하지 않는다.
 
 ## 커밋
 

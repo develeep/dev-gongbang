@@ -58,6 +58,8 @@ Paths are relative to the skill folder. Skills are in the same order as in the [
 | | `reference/interview.md` | Interview items and quick mode defaults |
 | [set-guidelines](skills/set-guidelines.md) | `reference/guides-index.md` | List of guides and tools to recommend |
 | | `templates/rule.md`, `templates/agent-instructions.md` | Rule file and CLAUDE.md/AGENTS.md templates |
+| [no-comments](skills/no-comments.md) | `references/comment-reviewer.md` | The reviewer's list of comments to keep, what to delete, and report format |
+| | `SKILL.md` | Scope and default base branch, audit criteria, order of fixes and constraint handling |
 | [building-skills](skills/building-skills.md) | `references/authoring-rules.md` | Skill authoring rules and the human review checklist |
 | | `scripts/check_skill.py` | Rules checked by machine |
 | [write-docs](skills/write-docs.md) | `reference/tech-writing.md` | Technical document types, recommended structure, sentence principles. The default is the Toss technical writing guide |
@@ -67,14 +69,15 @@ Paths are relative to the skill folder. Skills are in the same order as in the [
 | [run-flow](skills/run-flow.md) | `SKILL.md` | Starting stage per argument, state file rules, protected list rules, links between stages |
 | | `assets/state-file.md` | State file format |
 | | `references/adr.md` | Conditions for proposing an ADR, where it is saved, the ADR template |
-| | `references/brief-stage.md`, `references/merge-stage.md`, `references/pr-stage.md` | Procedures for stage 3 (brief), stage 6 (merge/PR decision), and stage 7 (opening the PR) |
+| | `references/brief-stage.md`, `references/implement-stage.md`, `references/merge-stage.md`, `references/pr-stage.md` | Procedures for stage 3 (brief), stage 5 (implementation and review), stage 6 (merge/PR decision), and stage 7 (opening the PR) |
 | | `references/requirement-change.md` | Procedure for going back to stage 1 when requirements change during a flow |
 | | `scripts/code_fingerprint.sh` | Fingerprint used to compare the reviewed code with the current code |
 | | `scripts/start_stage.py` | Rules for deciding the starting stage from docs files in stage 0 |
 | | `scripts/protected_paths.py` | Test file rules for the protected list, the pre-write decision, the check before acceptance. If you edit it in the repository, make the same edit to `mods/gongbang-mods/hooks/protected_paths.py`, the copy gongbang-mods uses for its decision |
 | [set-brief](skills/set-brief.md) | `SKILL.md` | Brief template, save path |
 | [set-ticket](skills/set-ticket.md) | `SKILL.md` | Ticket template, splitting criteria |
-| [run-ticket](skills/run-ticket.md) | `SKILL.md` | Ticket selection rules, review order, completion record |
+| [run-ticket](skills/run-ticket.md) | `SKILL.md` | Ticket selection rules, review order |
+| | `references/cross-review.md`, `references/completion-record.md` | Cross-review procedure (what is handed over, checking the result, order for picking a model), completion record template and the order of recording |
 | | `scripts/cross_review.py` | Cross-review code fingerprint, the format of the completion record's `- 교차 리뷰:` (Cross-review) line, and the gate that refuses completion without it |
 | | `references/multi-ticket.md` | Running multiple tickets: choosing the method, parallel run, items a worker tool procedure fills in, sequential run. The parallel run is an optional path used only when you name or register a worker tool procedure, and worker models follow your settings. Registering a procedure is covered in the [Orca](orca-orchestration.md) and [Paseo](paseo-orchestration.md) setup docs |
 | [analyzing-requirements](skills/analyzing-requirements.md) | `SKILL.md` | Document template |

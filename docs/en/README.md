@@ -14,6 +14,7 @@ Available when you install `gongbang`.
 
 - [prompt-builder](skills/prompt-builder.md): Designs system and agent prompts, CLAUDE.md, and SKILL.md through an interview that follows the Claude and GPT per-model guides, or revises and reviews an existing draft.
 - [set-guidelines](skills/set-guidelines.md): Picks guides from awesome-guidelines that fit the repo's languages and frameworks, then writes the ones you choose: `.claude/rules/` rule files, CLAUDE.md/AGENTS.md, and linter/formatter config.
+- [no-comments](skills/no-comments.md): Deletes unneeded comments in a diff or chosen files with a fresh-context reviewer, then fixes the workaround code those comments were excusing.
 
 ### Model-invoked
 
