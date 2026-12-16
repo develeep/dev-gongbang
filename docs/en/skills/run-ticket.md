@@ -157,10 +157,11 @@ A worker tool procedure is a document that describes how to create, wait for, an
 |---|---|
 | Ticket selection rules | SKILL.md "1. 티켓 고르기" (1. Pick a ticket) |
 | Retry limit for done criteria (3 attempts) | SKILL.md "4. 완료 기준 확인" (4. Check done criteria) |
-| Priority of review methods, what the cross review gets and returns | SKILL.md "5. 리뷰" (5. Review) |
-| Model or means for the cross review | Name it when you run the skill, or write it in the repo or agent rules (CLAUDE.md, AGENTS.md), the harness settings, or a saved agent profile. The order is in SKILL.md "5. 리뷰" (5. Review) |
+| Priority of review methods | SKILL.md "5. 리뷰" (5. Review) |
+| What the cross review gets and returns, how its result is checked | `references/cross-review.md` |
+| Model or means for the cross review | Name it when you run the skill, or write it in the repo or agent rules (CLAUDE.md, AGENTS.md), the harness settings, or a saved agent profile. The order is in `references/cross-review.md` under "모델과 수단" (Model and means) |
 | Code fingerprint, `- 교차 리뷰:` line, completion gate | `scripts/cross_review.py` |
-| Completion record format | SKILL.md "6. 완료 기록" (6. Completion record) |
+| Completion record format, the order of recording, what the report holds | `references/completion-record.md` |
 | Ticket completion value (instead of `done`) | The repo rules or the run-flow state file's `## 결정` (decisions) |
 | Conditions for choosing the method, number of concurrent workers, merge method, items a worker tool procedure defines, sequential run | `references/multi-ticket.md` |
 | Worker tool for the parallel run | Register a worker tool procedure in the repo or agent rules (CLAUDE.md, AGENTS.md) |
