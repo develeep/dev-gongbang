@@ -1,0 +1,28 @@
+schema_version: "1.1"
+name: sonnet56-routing
+description: "Sonnet 5.6 요청에서 sonnet-5-6 가이드를 고르고 Sonnet 5·5.5 가이드로 새지 않는지"
+tags: [model]
+execution:
+  prompt: |
+    /prompt-builder Sonnet 5.6(claude-sonnet-5-6)으로 돌릴 사내 문서 Q&A 챗봇 시스템 프롬프트 만들어줘.
+    프롬프트 언어는 한국어, 빠른 모드. 인터뷰 답:
+    - 목적: 사내 위키 문서를 근거로 직원 질문에 답한다. 성공 = 출처를 단 정확한 답
+    - 역할: 사내 문서 안내 담당
+    - 대화 형태: 멀티턴. 우선순위: 응답 속도
+    - 배포 채널: 마크다운 렌더링 채팅 UI
+    - 지금은 Sonnet 5.5에서 thinking을 끄고(between_tools) 쓰고 있음
+  max_turns: 20
+  allowed_tools: [Read, Glob, Grep, Skill]
+graders:
+  - name: loads-sonnet56-guide
+    type: tool_used
+    arm: both
+    tool: Read
+    input_match: 'sonnet-5-6\.md'
+  - name: not-sonnet5-guide
+    type: tool_used
+    arm: both
+    tool: Read
+    input_match: 'sonnet-5\.md'
+    min: 0
+    max: 0
