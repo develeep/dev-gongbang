@@ -30,8 +30,10 @@
 
   | 대상 모델 | 가이드 파일 |
   |---|---|
+  | Claude Opus 5.6 | `opus-5-6.md`. Opus 5.5 가이드도 함께 읽습니다 |
   | Claude Opus 5.5 | `opus-5-5.md` |
   | Claude Opus 5 | `opus-5.md` |
+  | Claude Sonnet 5.6 | `sonnet-5-6.md` |
   | Claude Sonnet 5.5 | `sonnet-5-5.md` |
   | Claude Sonnet 5 | `sonnet-5.md` |
   | Claude Fable 5.2, Mythos 5.2 | `fable-5-2.md` |

@@ -42,7 +42,7 @@ disable-model-invocation: true
 
 ### 1. 세션 모델 감지
 
-시스템 프롬프트나 환경 정보에 적힌 자신의 모델 ID(예: "The exact model ID is claude-opus-5-5", OMP 등에서 GPT로 돌면 `gpt-6.2-astra` 같은 값)를 확인한다. Claude든 GPT든 이 값이 2단계 대상 모델 질문의 첫 선택지가 된다. 첫 응답에 한 줄로 알린다. 예: `감지된 세션 모델: gpt-6.2-astra`. 모델 ID를 찾지 못하면 `세션 모델: 확인 불가`라고 알리고, B1을 세션 모델 선택지 없이 묻는다.
+시스템 프롬프트나 환경 정보에 적힌 자신의 모델 ID(예: "The exact model ID is claude-opus-5-6", OMP 등에서 GPT로 돌면 `gpt-6.2-astra` 같은 값)를 확인한다. Claude든 GPT든 이 값이 2단계 대상 모델 질문의 첫 선택지가 된다. 첫 응답에 한 줄로 알린다. 예: `감지된 세션 모델: gpt-6.2-astra`. 모델 ID를 찾지 못하면 `세션 모델: 확인 불가`라고 알리고, B1을 세션 모델 선택지 없이 묻는다.
 
 ### 2. 기본 설정
 
@@ -61,8 +61,10 @@ B1(또는 K7)에서 고른 대상 모델로 아래 표를 위에서부터 맞춰
 
 | 모델 ID 패턴 | 로드할 가이드 |
 |---|---|
+| `claude-opus-5-6*` | [reference/models/opus-5-6.md](reference/models/opus-5-6.md) (Opus 5.5 가이드도 함께 읽는다) |
 | `claude-opus-5-5*` | [reference/models/opus-5-5.md](reference/models/opus-5-5.md) |
 | `claude-opus-5*` | [reference/models/opus-5.md](reference/models/opus-5.md) |
+| `claude-sonnet-5-6*` | [reference/models/sonnet-5-6.md](reference/models/sonnet-5-6.md) |
 | `claude-sonnet-5-5*` | [reference/models/sonnet-5-5.md](reference/models/sonnet-5-5.md) |
 | `claude-sonnet-5*` | [reference/models/sonnet-5.md](reference/models/sonnet-5.md) |
 | `claude-fable-5-2*`, `claude-mythos-5-2*` | [reference/models/fable-5-2.md](reference/models/fable-5-2.md) |
@@ -74,7 +76,7 @@ B1(또는 K7)에서 고른 대상 모델로 아래 표를 위에서부터 맞춰
 | `gpt-6.1-sol*` | [reference/models/gpt-6-1-sol.md](reference/models/gpt-6-1-sol.md) (Astra 가이드도 함께 읽는다) |
 | 그 외 또는 확인 불가 | 모델 가이드 없이 공통 원칙만 적용 |
 
-결과를 한 줄로 알린다. 예: `대상 모델: claude-sonnet-5-5 → Sonnet 5.5 가이드 적용`. 표에 없는 모델이면 "모델 특화 없이 공통 best practice만 적용합니다"라고 알린다. 공통 원칙 D·F의 prefill과 사고 설정 내용은 Claude 모델 세대에 따라 다르므로, 해당 모델에서 맞는지 확인할 수 없으면 실행 설정 권고에서 그 부분을 빼고 그렇다고 알린다. 표에 없는 GPT 모델(`gpt-*`)이면 Claude 전용 항목(원칙 D의 prefill, 원칙 F의 사고 설정)을 적용하지 않고, 실행 설정 권고는 모델 ID만 적는다.
+결과를 한 줄로 알린다. 예: `대상 모델: claude-sonnet-5-6 → Sonnet 5.6 가이드 적용`. 표에 없는 모델이면 "모델 특화 없이 공통 best practice만 적용합니다"라고 알린다. 공통 원칙 D·F의 prefill과 사고 설정 내용은 Claude 모델 세대에 따라 다르므로, 해당 모델에서 맞는지 확인할 수 없으면 실행 설정 권고에서 그 부분을 빼고 그렇다고 알린다. 표에 없는 GPT 모델(`gpt-*`)이면 Claude 전용 항목(원칙 D의 prefill, 원칙 F의 사고 설정)을 적용하지 않고, 실행 설정 권고는 모델 ID만 적는다.
 
 **확인일 점검**: 가이드 맨 위의 `확인일`이 오늘보다 90일 이상 이전이고 웹 페이지를 가져와 읽을 수 있으면, 출처 문서를 가져와 가이드의 "특성 요약", "실행 설정 권고"를 대조한다. 대조할 항목은 기본 effort, 사고 설정(GPT는 지원하는 reasoning effort 값), 베타 헤더, 400 오류 조건이다. 다르면 출처를 따르고 차이를 사용자에게 한 줄로 알린다. 대조하지 못했으면 설계 요약에 가이드 확인일을 적는다.
 
