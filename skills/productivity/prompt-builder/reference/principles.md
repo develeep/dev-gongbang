@@ -2,7 +2,7 @@
 
 출처: https://platform.claude.com/docs/ko/build-with-claude/prompt-engineering/claude-prompting-best-practices
 사고 설정 출처: https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting
-확인일: 2026-11-12 (출처 문서와 대조)
+확인일: 2026-11-12 (출처 문서와 대조). 5.6 모델 항목은 2026-12-22에 각 모델의 변경 사항 문서와 대조
 
 이 문서는 Claude 공식 문서를 바탕으로 한다. 대상 모델이 GPT이면 "(Claude 대상)"으로 표시한 항목은 적용하지 않고, 같은 주제는 GPT 모델 가이드를 따른다.
 
@@ -36,6 +36,8 @@
 ## 원칙 D. 출력과 서식
 
 - **(Claude 대상) 마지막 assistant 턴 prefill은 Claude 4.6 이후 모델(Opus 4.6+, Sonnet 4.6+, 5.x 전체)에서 400 오류가 난다.** 형식 강제에는 structured outputs, 분류에는 enum 도구, 서두 제거에는 "서두 없이 바로 답하라"는 지시를 쓴다. 이어 쓰기는 user 메시지로 옮긴다. Haiku 4.5처럼 그 이전 모델은 prefill을 받지만, 나중에 모델을 옮길 수 있으면 같은 대안을 먼저 쓰는 편이 이전이 쉽다.
+- (Claude 대상) Opus 5.6, Sonnet 5.6의 structured outputs와 strict 도구는 스키마를 맞추지 못하면 `stop_reason: "schema_enforcement_failed"`로 끝나고, `nullable` 같은 비표준 스키마 키워드는 400 오류다. 원문에 없을 수 있는 값은 `anyOf`에 `{"type": "null"}`을 넣어 허용하게 하고, 실행 설정 권고에 `stop_reason` 확인과 제한된 재시도를 적는다.
+- (Claude 대상) Sonnet 5.6은 `temperature`, `top_p`, `top_k`를 기본값이어도 받지 않고(400), `tool_choice`의 `any`·`tool`도 받지 않는다. 강제 도구 사용 대신 `auto`와 프롬프트의 사용 시점 설명, `strict: true` 도구를 쓴다.
 - 도구를 쓴 뒤 요약이 필요하면 명시적으로 요청한다. 최신 모델은 요약을 건너뛸 수 있다.
 
 ## 원칙 E. 도구 사용
@@ -54,8 +56,8 @@
   - 4.6 이후 모델은 적응형 사고(`thinking: {type: "adaptive"}`)를 쓰고, 사고 깊이는 `effort`로 조절한다.
   - 수동 확장 사고(`thinking: {type: "enabled", budget_tokens: N}`)는 4.6에서 deprecated, 4.7 이후 모델에서는 400 오류다.
   - Haiku 4.5 같은 4.5 이하 모델은 반대로 확장 사고(`budget_tokens`)만 지원하고 `adaptive`는 400 오류다.
-  - 사고를 끄는 `disabled`는 Opus 5.5, Fable 5.x처럼 사고가 항상 켜진 모델과 Sonnet 5.5에서 400 오류다. Opus 5와 Haiku 5.5는 effort `high` 이하에서만 받는다.
-- (Claude 대상) Fable 5.1 이후, Opus 5.5, Sonnet 5.5, Haiku 5.5에서는 대화 기록을 추가만 한다(append-only). assistant 턴은 사고 블록까지 받은 그대로 돌려보낸다. 이전 메시지를 고치거나 `system`·`tools`를 다시 만들면 사고 블록 서명 오류(400)가 난다. 지시 변경은 최신 턴이나 대화 중간 시스템 메시지로 하고, 기록을 줄일 때는 서버 압축이나 context editing을 쓴다.
+  - 사고를 끄는 `disabled`는 Opus 5.5·5.6, Sonnet 5.6, Fable 5.x처럼 사고가 항상 켜진 모델과 Sonnet 5.5에서 400 오류다. Opus 5와 Haiku 5.5는 effort `high` 이하에서만 받는다. 사전 사고를 끄는 `between_tools`는 Sonnet 5.5만 받고, Sonnet 5.6을 포함한 다른 모델에서는 400 오류다.
+- (Claude 대상) Fable 5.1 이후, Opus 5.5 이후, Sonnet 5.5 이후, Haiku 5.5에서는 대화 기록을 추가만 한다(append-only). assistant 턴은 사고 블록까지 받은 그대로 돌려보낸다. 이전 메시지를 고치거나 `system`·`tools`를 다시 만들면 사고 블록 서명 오류(400)가 난다. Opus 5.6과 Sonnet 5.6은 이 검사를 기본으로 하며 "bound to a different conversation" 400 오류를 낸다. 빈 사고 블록을 빼거나 MCP 서버의 도구 목록이 바뀌어도 걸린다. 지시 변경은 최신 턴이나 대화 중간 시스템 메시지로 하고, 기록을 줄일 때는 서버 압축이나 context editing을 쓴다.
 - 사고를 이끌 때는 사람이 짠 단계별 계획보다 "철저히 생각하라" 같은 일반 지시가 대개 낫다.
 - (Claude 대상) few-shot 예시에 `<thinking>`을 넣으면 사고 스타일이 전파된다.
 - 과잉 사고를 줄이려면 접근법을 하나 정해 밀고 나가게 하고, 모순되는 새 정보가 나올 때만 다시 검토하게 한다. 그보다 먼저 effort를 낮추는 쪽이 확실하다.
@@ -131,7 +133,7 @@ Claude 대상 골격이다. GPT 대상이면 모델 가이드의 "조립 골격"
 - [ ] 긴 자료는 위, 질문은 끝에 있다 (해당 시)
 - [ ] 예시가 다양하고 `<example>`(GPT 대상은 예시 절 안에서 예시마다 구분)로 감싸져 있다 (해당 시)
 - [ ] `CRITICAL`/`MUST` 같은 과한 강조가 없다
-- [ ] 대상 모델이 받지 않는 설정(4.6 이후 모델의 prefill, 4.7 이후 모델의 `budget_tokens`, 4.5 이하 모델의 `adaptive`, 사고가 항상 켜진 모델의 `disabled`, GPT 모델이 받지 않는 reasoning effort 값과 Claude 전용 설정)에 의존하지 않는다
+- [ ] 대상 모델이 받지 않는 설정(4.6 이후 모델의 prefill, 4.7 이후 모델의 `budget_tokens`, 4.5 이하 모델의 `adaptive`, 사고가 항상 켜진 모델의 `disabled`, Sonnet 5.5 밖의 `between_tools`, Sonnet 5.6의 샘플링 파라미터와 강제 `tool_choice`, 5.6 모델의 비표준 스키마 키워드, GPT 모델이 받지 않는 reasoning effort 값과 Claude 전용 설정)에 의존하지 않는다
 - [ ] 런타임 변수가 `{{VAR}}`로 표시되어 있고 목록을 확인받았다
 - [ ] 완성 프롬프트가 B2에서 고른 언어로 쓰였다
 - [ ] 원칙 G·H 항목은 트리거 답이 있는 것만 들어갔고, 모델 가이드 스니펫과 겹치지 않는다

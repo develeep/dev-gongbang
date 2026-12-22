@@ -30,8 +30,10 @@ Work out the prompt you need through an interview and get a finished prompt, tun
 
   | Target model | Guide file |
   |---|---|
+  | Claude Opus 5.6 | `opus-5-6.md`. The Opus 5.5 guide is read as well |
   | Claude Opus 5.5 | `opus-5-5.md` |
   | Claude Opus 5 | `opus-5.md` |
+  | Claude Sonnet 5.6 | `sonnet-5-6.md` |
   | Claude Sonnet 5.5 | `sonnet-5-5.md` |
   | Claude Sonnet 5 | `sonnet-5.md` |
   | Claude Fable 5.2, Mythos 5.2 | `fable-5-2.md` |
