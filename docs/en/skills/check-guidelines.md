@@ -41,7 +41,7 @@ To create or change rules, use set-guidelines. Do not use this skill for general
    | path | The given file or directory |
 
 2. **Collect rules**: It finds and reads rule files, CLAUDE.md/AGENTS.md, and linter and formatter configs. A rule file with `paths` applies only to files that match those patterns. Rule files without `paths` and CLAUDE.md/AGENTS.md apply to every file in scope.
-3. **Check**: It judges the rules in rule files and CLAUDE.md/AGENTS.md by reading the files. It runs linters and formatters on the files in scope and adds their results to the violations. In this step it runs them only in a mode that does not change files (for example `--check` or `--diff`). A tool without such a mode is not run and is listed under "검사 못 함" with the reason. Files change only in the fix step.
+3. **Check**: It judges the rules in rule files and CLAUDE.md/AGENTS.md by reading the files. It runs linters and formatters on the files in scope and adds their results to the violations. In this step it runs them without changing files. Linters run without fix options such as `--fix` or `--write`, and formatters that change files by default run in a check mode (for example `--check` or `--diff`). Only a tool that cannot run without changing files is skipped and listed under "검사 못 함" with the reason. Files change only in the fix step.
 
    If there are more than 100 files to check, it warns you that the check takes long and uses a lot of context. It shows the file count and zones split by top-level directory. After you approve, it checks the zones one after another and records each zone's results in the report right away.
 4. **Report**: It shows the report and asks whether to fix anything. To fix, pick the violations by number.
